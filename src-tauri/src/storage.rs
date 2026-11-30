@@ -1,6 +1,6 @@
 use base64::{engine::general_purpose::STANDARD, Engine};
 use fs2::FileExt;
-use rusqlite::{params, Connection, OpenFlags};
+use rusqlite::{backup::NO_PROGRESS, params, Connection, OpenFlags, MAIN_DB};
 use serde_json::{json, Value};
 use std::{
     fs::{self, File, OpenOptions},
@@ -64,7 +64,8 @@ fn snapshot(conn: &Connection, path: &Path) -> Result<()> {
         return Err("fileExists".into());
     }
     let temp = tempfile::NamedTempFile::new_in(path.parent().ok_or("invalidFile")?).map_err(err)?;
-    conn.backup("main", temp.path(), None).map_err(err)?;
+    conn.backup(MAIN_DB, temp.path(), NO_PROGRESS)
+        .map_err(err)?;
     let copy = Connection::open(temp.path()).map_err(err)?;
     copy.execute_batch("PRAGMA journal_mode=DELETE;")
         .map_err(err)?;

@@ -12,9 +12,9 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.38", features = ["bundled", "backup"] }
+rusqlite = { version = "0.43", features = ["bundled", "backup"] }
 fs2 = "0.4"
-rfd = "0.15"
+rfd = "0.18"
 chrono = "0.4"
 base64 = "0.22"
 open = "5"
