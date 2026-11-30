@@ -49,19 +49,19 @@ The first updater-enabled release is **0.1.0**. Older development builds need a 
 
 ### Requirements
 
-- **Node.js 22.12 or newer** and **pnpm 12.10.1**, pinned in `package.json`.
+- **Node.js 22.12 or newer** and **pnpm 12.23.0**, pinned in `package.json`.
 - **Rust stable** and the native build tools for your platform.
 - **macOS:** Xcode Command Line Tools. The configured minimum deployment target is macOS 12.
 - **Windows:** Visual Studio Build Tools with C++ tooling, Windows SDK and WebView2.
 
-The recorded development environment uses Node.js 26.10.0 and Rust 1.94.1. GitHub Actions builds and runs the application/storage tests on macOS Apple Silicon and Windows x64. Interactive Windows runtime validation is separate from CI.
+The recorded development environment uses Node.js 26.13.1 and Rust 1.94.1. GitHub Actions builds and runs the application/storage tests on macOS Apple Silicon and Windows x64. Interactive Windows runtime validation is separate from CI.
 
 ```sh
 git clone https://github.com/DwennK/Easy-Salaires.git
 cd Easy-Salaires
 
 # Install the pinned package manager if needed.
-npm install -g pnpm@12.10.1
+npm install -g pnpm@12.23.0
 
 pnpm install --frozen-lockfile
 pnpm tauri dev
